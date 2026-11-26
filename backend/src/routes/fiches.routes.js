@@ -17,7 +17,4 @@ router.post("/:id/analyse",    requireRole("visiteur"), upload.single("recu"), o
 router.get("/:id/justificatif", ocr.justificatif);
 router.put("/:id/cloturer",    requireRole("visiteur"), ctrl.cloturer);
 router.put("/:id/valider",     requireRole("comptable"), ctrl.valider);
-router.put("/:id/payer",       requireRole("comptable"), ctrl.payer);
-router.put("/:id/rembourser",  requireRole("comptable"), ctrl.rembourser);
-
 module.exports = router;

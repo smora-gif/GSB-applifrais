@@ -12,5 +12,3 @@ Comptes : bunisset@gsb.fr / gsb123 (visiteur) · lacombe@gsb.fr / gsb123 (compta
 
 ## Architecture
 React (5173) → API Express /api/v1 (3000) → MongoDB Atlas + bucket S3
-
-Cycle de vie d'une fiche : CR (créée) → CL (clôturée, visiteur) → VA (validée, comptable) → MP (mise en paiement, comptable) → RB (remboursée, comptable)

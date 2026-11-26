@@ -9,4 +9,4 @@ const visiteurSchema = new mongoose.Schema({
   ville:      { type: String },
 }, { timestamps: true });
 
-module.exports = mongoose.model("Visiteur", visiteurSchema, "Visiteurs");
+module.exports = mongoose.model("Visiteur", visiteurSchema);

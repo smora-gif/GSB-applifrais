@@ -24,11 +24,6 @@ export default function Detail() {
 
   useEffect(() => { charger(); }, [id]);     // recharge si l'id change
 
-  async function voirRecu(cle) {             // lien S3 signé (5 min), le bucket reste privé
-    try { const { url } = await FichesAPI.justificatif(id, cle); window.open(url, "_blank", "noopener"); }
-    catch (err) { alert(err.message); }
-  }
-
   async function action(promesse) {          // factorise clôturer/valider
     try { await promesse(); charger(); }
     catch (err) { alert(err.message); }     // ex. 409 si mauvais état
@@ -68,9 +63,7 @@ export default function Detail() {
 
       <h2>Frais hors forfait</h2>
       <ul>{fiche.lignesHorsForfait.map((l) =>
-        <li key={l._id}>{new Date(l.date).toLocaleDateString()} — {l.libelle} — {l.montant} €
-          {l.justificatif && <> <button type="button" onClick={() => voirRecu(l.justificatif)}>Voir le reçu</button></>}
-        </li>)}
+        <li key={l._id}>{new Date(l.date).toLocaleDateString()} — {l.libelle} — {l.montant} €</li>)}
       </ul>
 
       {modifiable && (
@@ -90,13 +83,6 @@ export default function Detail() {
         <button onClick={() => action(() => FichesAPI.cloturer(fiche._id))}>Clôturer la fiche</button>}
 
       {fiche.etat === "CL" && role === "comptable" &&
-        <button onClick={() => action(() => FichesAPI.valider(fiche._id))}>Valider</button>}
-
-      {fiche.etat === "VA" && role === "comptable" &&
-        <button onClick={() => action(() => FichesAPI.payer(fiche._id))}>Mettre en paiement</button>}
-
-      {fiche.etat === "MP" && role === "comptable" &&
-        <button onClick={() => action(() => FichesAPI.rembourser(fiche._id))}>Marquer remboursée</button>}
-    </div>
+        <button onClick={() => action(() => FichesAPI.valider(fiche._id))}>Valider</button>}    </div>
   );
 }

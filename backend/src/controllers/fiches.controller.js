@@ -86,29 +86,3 @@ exports.valider = asyncHandler(async (req, res) => {
   await fiche.save();
   res.json(fiche);
 });
-
-// PUT /fiches/:id/payer — VA -> MP (le comptable met en paiement)
-exports.payer = asyncHandler(async (req, res) => {
-  assertId(req.params.id);
-  const fiche = await Fiche.findById(req.params.id);
-  if (!fiche) throw new AppError("Fiche introuvable", 404);
-  if (fiche.etat !== "VA")
-    throw new AppError("Seule une fiche validée peut être mise en paiement", 409);
-  fiche.etat = "MP";
-  fiche.historiqueEtats.push({ etat: "MP", par: req.user.id });
-  await fiche.save();
-  res.json(fiche);
-});
-
-// PUT /fiches/:id/rembourser — MP -> RB (le remboursement est effectué)
-exports.rembourser = asyncHandler(async (req, res) => {
-  assertId(req.params.id);
-  const fiche = await Fiche.findById(req.params.id);
-  if (!fiche) throw new AppError("Fiche introuvable", 404);
-  if (fiche.etat !== "MP")
-    throw new AppError("Seule une fiche mise en paiement peut être remboursée", 409);
-  fiche.etat = "RB";
-  fiche.historiqueEtats.push({ etat: "RB", par: req.user.id });
-  await fiche.save();
-  res.json(fiche);
-});

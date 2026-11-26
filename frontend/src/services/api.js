@@ -37,8 +37,4 @@ export const FichesAPI = {
   analyser:     (id, fd)    => http(`/fiches/${id}/analyse`, { method: "POST", body: fd,
                                 headers: { Authorization: `Bearer ${getToken()}` } }), // photo : pas de Content-Type JSON
   cloturer:     (id)        => http(`/fiches/${id}/cloturer`, { method: "PUT" }),
-  valider:      (id)        => http(`/fiches/${id}/valider`, { method: "PUT" }),
-  payer:        (id)        => http(`/fiches/${id}/payer`, { method: "PUT" }),
-  rembourser:   (id)        => http(`/fiches/${id}/rembourser`, { method: "PUT" }),
-  justificatif: (id, cle)   => http(`/fiches/${id}/justificatif?cle=${encodeURIComponent(cle)}`), // → { url } signée 5 min
-};
+  valider:      (id)        => http(`/fiches/${id}/valider`, { method: "PUT" }),};
