@@ -1,0 +1,63 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { FichesAPI, getVisiteur } from "../services/api";
+
+const ETAT = { CR:"Créée", CL:"Clôturée", VA:"Validée", MP:"Mise en paiement", RB:"Remboursée" };
+
+export default function Liste() {
+  const [fiches, setFiches] = useState([]);
+  const [erreur, setErreur] = useState(null);
+  const [chargement, setChargement] = useState(true);
+  const [mois, setMois] = useState("");
+  const role = getVisiteur()?.role;
+
+  function charger() {
+    FichesAPI.lister().then(setFiches).catch((e) => setErreur(e.message))
+      .finally(() => setChargement(false));
+  }
+  useEffect(() => { charger(); }, []); // [] = « une seule fois, au montage »
+
+  async function creer(e) {
+    e.preventDefault();
+    try { await FichesAPI.creer(mois); setMois(""); charger(); }   // recharge la liste
+    catch (err) { setErreur(err.message); }                         // ex. 409 doublon du mois
+  }
+
+  // écran 4 : le comptable valide les fiches clôturées depuis la liste
+  async function valider(id) {
+    try { await FichesAPI.valider(id); charger(); }
+    catch (err) { setErreur(err.message); }
+  }
+
+  return (
+    <div>
+      <h1>{role === "comptable" ? "Toutes les fiches" : "Mes fiches"}</h1>
+      {erreur && <div className="banniere-erreur">{erreur}</div>}
+      {role === "visiteur" && (
+        <form onSubmit={creer}>
+          <input placeholder="2026-06" value={mois} onChange={(e) => setMois(e.target.value)} />
+          <button>Nouvelle fiche</button>
+        </form>
+      )}
+      {chargement ? <p>Chargement…</p> : fiches.length === 0 ? <p>Aucune fiche pour l'instant.</p> : (
+      <table>
+        <thead><tr><th>Mois</th>{role === "comptable" && <th>Visiteur</th>}<th>État</th><th>Total</th><th>Action</th></tr></thead>
+        <tbody>
+          {fiches.map((f) => (
+            <tr key={f._id}>
+              <td>{f.mois}</td>
+              {role === "comptable" && <td>{f.visiteur?.prenom} {f.visiteur?.nom}</td>}
+              <td>{ETAT[f.etat]}</td>
+              <td>{f.total?.toFixed(2)} €</td>
+              <td>
+                <Link to={`/fiches/${f._id}`}>Ouvrir</Link>
+                {role === "comptable" && f.etat === "CL" && <button onClick={() => valider(f._id)}>Valider</button>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      )}
+    </div>
+  );
+}
