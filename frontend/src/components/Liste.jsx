@@ -31,32 +31,41 @@ export default function Liste() {
 
   return (
     <div>
-      <h1>{role === "comptable" ? "Toutes les fiches" : "Mes fiches"}</h1>
+      <div className="entete">
+        <div>
+          <h1>{role === "comptable" ? "Toutes les fiches" : "Mes fiches"}</h1>
+          <p className="sous-titre">{role === "comptable" ? "Contrôle et validation des fiches de frais" : "Vos fiches de frais mensuelles"}</p>
+        </div>
+        {role === "visiteur" && (
+          <form className="form-ligne" onSubmit={creer}>
+            <input placeholder="AAAA-MM" value={mois} onChange={(e) => setMois(e.target.value)} />
+            <button>+ Nouvelle fiche</button>
+          </form>
+        )}
+      </div>
       {erreur && <div className="banniere-erreur">{erreur}</div>}
-      {role === "visiteur" && (
-        <form onSubmit={creer}>
-          <input placeholder="2026-06" value={mois} onChange={(e) => setMois(e.target.value)} />
-          <button>Nouvelle fiche</button>
-        </form>
-      )}
-      {chargement ? <p>Chargement…</p> : fiches.length === 0 ? <p>Aucune fiche pour l'instant.</p> : (
+      {chargement ? <p className="carte vide">Chargement…</p> : fiches.length === 0 ? <p className="carte vide">Aucune fiche pour l'instant.</p> : (
+      <div className="carte carte-tableau">
       <table>
-        <thead><tr><th>Mois</th>{role === "comptable" && <th>Visiteur</th>}<th>État</th><th>Total</th><th>Action</th></tr></thead>
+        <thead><tr><th>Mois</th>{role === "comptable" && <th>Visiteur</th>}<th>État</th><th className="montant">Total</th><th className="montant">Action</th></tr></thead>
         <tbody>
           {fiches.map((f) => (
             <tr key={f._id}>
-              <td>{f.mois}</td>
+              <td><b>{f.mois}</b></td>
               {role === "comptable" && <td>{f.visiteur?.prenom} {f.visiteur?.nom}</td>}
-              <td>{ETAT[f.etat]}</td>
-              <td>{f.total?.toFixed(2)} €</td>
+              <td><span className={`badge etat-${f.etat}`}>{ETAT[f.etat]}</span></td>
+              <td className="montant">{f.total?.toFixed(2)} €</td>
               <td>
-                <Link to={`/fiches/${f._id}`}>Ouvrir</Link>
-                {role === "comptable" && f.etat === "CL" && <button onClick={() => valider(f._id)}>Valider</button>}
+                <div className="actions-ligne">
+                  <Link className="lien" to={`/fiches/${f._id}`}>Ouvrir</Link>
+                  {role === "comptable" && f.etat === "CL" && <button className="btn-succes btn-petit" onClick={() => valider(f._id)}>Valider</button>}
+                </div>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+      </div>
       )}
     </div>
   );

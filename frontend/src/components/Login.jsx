@@ -21,8 +21,13 @@ export default function Login() {
   }
 
   return (
+    <div className="page-login">
     <form className="login" onSubmit={soumettre}>
-      <h1>GSB AppliFrais</h1>
+      <span className="logo">GSB</span>
+      <div>
+        <h1>GSB AppliFrais</h1>
+        <p className="sous-titre">Gestion des frais des visiteurs médicaux</p>
+      </div>
       <label>Email
         <input value={email} onChange={(e) => setEmail(e.target.value)} />
       </label>
@@ -33,5 +38,6 @@ export default function Login() {
       {erreur && <p className="erreur">{erreur}</p>}
       <button>Se connecter</button>
     </form>
+    </div>
   );
 }

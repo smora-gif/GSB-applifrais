@@ -3,6 +3,7 @@ import { useState } from "react";
 import { FichesAPI } from "../services/api";
 
 export default function ScanRecu({ ficheId, onConfirme }) {
+  const [enCours, setEnCours] = useState(false);
   const [proposition, setProposition] = useState(null);
   const [confiance, setConfiance] = useState(0);
   const [libelle, setLibelle] = useState("");
@@ -11,11 +12,15 @@ export default function ScanRecu({ ficheId, onConfirme }) {
   async function analyser(e) {
     const fd = new FormData();
     fd.append("recu", e.target.files[0]);
+    setErreur(null);
+    setProposition(null);   // efface la proposition précédente
+    setEnCours(true);       // → affiche « Analyse en cours… »
     try {
       const r = await FichesAPI.analyser(ficheId, fd);
       setProposition(r.proposition);
       setConfiance(r.confiance);
     } catch (err) { setErreur(err.message); }
+    finally { setEnCours(false); }   // succès ou échec : on arrête le chargement
   }
 
   async function confirmer(e) {
@@ -29,8 +34,9 @@ export default function ScanRecu({ ficheId, onConfirme }) {
   const couleur = (ok) => (ok ? "fiable" : "a-verifier");  // vert = sûr, orange = à vérifier
 
   return (
-    <div>
-      <input type="file" accept="image/*" onChange={analyser} />
+    <div className="scan">
+      <input type="file" accept="image/*" onChange={analyser} disabled={enCours} />
+      {enCours && <p className="chargement">⏳ Analyse du reçu en cours… (envoi S3 + lecture OCR)</p>}
       {erreur && <p className="erreur">{erreur}</p>}
       {proposition && (
         <form onSubmit={confirmer}>

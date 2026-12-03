@@ -6,9 +6,9 @@ export default function Layout() {
   return (
     <>
       <header className="barre">
-        <Link to="/">GSB AppliFrais</Link>
-        <span>{v?.prenom} {v?.nom} — {v?.role}</span>
-        <button onClick={logout}>Déconnexion</button>
+        <Link to="/" className="marque"><span className="logo">GSB</span>AppliFrais</Link>
+        <span className="utilisateur"><b>{v?.prenom} {v?.nom}</b><small>{v?.role}</small></span>
+        <button className="btn-secondaire" onClick={logout}>Déconnexion</button>
       </header>
       <main><Outlet /></main>
     </>
