@@ -6,6 +6,12 @@ AppliFrais remplace le tableur envoyé par mail : le **visiteur médical** saisi
 
 Application web full-stack **React · Express · MongoDB Atlas · stockage S3**.
 
+### 🎬 Vidéo de présentation
+
+[![Vidéo de présentation de GSB AppliFrais](docs/apercu-video.jpg)](https://youtu.be/_XzzcidUaT8)
+
+▶ **[Regarder la vidéo sur YouTube](https://youtu.be/_XzzcidUaT8)** : le fonctionnement de l'application, étape par étape (connexion, fiches, frais forfaitisés, scan OCR, clôture, validation, sécurité).
+
 ---
 
 ## Sommaire
